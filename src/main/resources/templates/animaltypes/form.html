@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Вид животного</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Вид животного</h2>
+<form th:action="@{/animaltypes/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Название: <input type="text" th:field="*{animalTypeName}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('animalTypeName')}" th:errors="*{animalTypeName}"></span><br/>
+  <label>Макс. возраст: <input type="number" th:field="*{maxAge}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('maxAge')}" th:errors="*{maxAge}"></span><br/>
+  <label>Макс. длина тела (см): <input type="text" th:field="*{maxBodyLength}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('maxBodyLength')}" th:errors="*{maxBodyLength}"></span><br/>
+  <label>Макс. вес (кг): <input type="text" th:field="*{maxWeight}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('maxWeight')}" th:errors="*{maxWeight}"></span><br/><br/>
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>

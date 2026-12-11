@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Название среды обитания</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Название среды обитания</h2>
+<form th:action="@{/habitats/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Название среды обитания: <input type="text" th:field="*{habitatName}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('habitatName')}" th:errors="*{habitatName}"></span>
+  <br/><br/>
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>

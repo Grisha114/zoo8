@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Каталог животных</title>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<style>
+.zoo-grid { display:flex; flex-wrap:wrap; gap:20px; }
+.zoo-card { background:white; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.15);
+            width:260px; overflow:hidden; }
+.zoo-card img { width:100%; height:170px; object-fit:cover; background:#dfe6e9; }
+.zoo-card-body { padding:14px; }
+.zoo-card-body h3 { margin:0 0 6px 0; }
+.zoo-card-body p { margin:4px 0; font-size:14px; color:#555; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">Главная</a> | <a href="/login">Вход для сотрудников</a>
+</nav>
+<h1>Добро пожаловать в зоопарк</h1>
+<p>Познакомьтесь с нашими обитателями:</p>
+<div class="zoo-grid">
+  <div class="zoo-card" th:each="a : ${animals}">
+    <img th:if="${a.photoUrl != null and !a.photoUrl.isEmpty()}" th:src="${a.photoUrl}" alt="Фото животного"/>
+    <img th:unless="${a.photoUrl != null and !a.photoUrl.isEmpty()}"
+         src="https://via.placeholder.com/260x170?text=Нет+фото" alt="Нет фото"/>
+    <div class="zoo-card-body">
+      <h3 th:text="${a.animalName}"></h3>
+      <p th:if="${a.animalType != null}"><b>Вид:</b> <span th:text="${a.animalType.animalTypeName}"></span></p>
+      <p th:if="${a.habitat != null}"><b>Среда обитания:</b> <span th:text="${a.habitat.habitatName}"></span></p>
+      <p th:if="${a.description != null and !a.description.isEmpty()}" th:text="${a.description}"></p>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Зоопарк</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/catalog">Каталог животных</a> |
+<span sec:authorize="isAuthenticated()">
+  <a href="/roles">Роли</a> |
+  <a href="/positions">Должности</a> |
+  <a href="/combinations">Совместительство</a> |
+  <a href="/habitats">Среды обитания</a> |
+  <a href="/animaltypes">Виды животных</a> |
+  <a href="/aviaries">Вольеры</a> |
+  <a href="/welfares">Условия содержания</a> |
+  <a href="/workers">Сотрудники</a> |
+  <a href="/animals">Животные</a> |
+  <a sec:authorize="hasRole('ADMIN')" href="/admin/workers-roles">Управление ролями</a> |
+  <form th:action="@{/logout}" method="post" style="display:inline; box-shadow:none; padding:0; background:none;">
+    <button type="submit">Выйти</button>
+  </form>
+</span>
+<span sec:authorize="!isAuthenticated()">
+  <a href="/login">Войти</a> | <a href="/register">Регистрация</a>
+</span>
+</nav><hr/>
+<h1>Система управления зоопарком</h1>
+<p sec:authorize="isAuthenticated()">Вы вошли как: <b sec:authentication="name"></b></p>
+<p sec:authorize="!isAuthenticated()">Разделы управления доступны только сотрудникам после входа. Посетители могут посмотреть <a href="/catalog">каталог животных</a>.</p>
+<p>Документация REST API: <a href="/swagger-ui/index.html">Swagger UI</a></p>
+</body></html>

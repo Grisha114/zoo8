@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Название роли</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Название роли</h2>
+<a href="/roles/new">Добавить</a>
+<table border="1" cellpadding="6">
+<tr><th>ID</th><th>Название роли</th><th></th></tr>
+<tr th:each="x : ${roles}">
+  <td th:text="${x.id}"></td>
+  <td th:text="${x.userRoleName}"></td>
+  <td>
+    <a th:href="@{/roles/edit/{id}(id=${x.id})}">Изменить</a>
+    <a th:href="@{/roles/delete/{id}(id=${x.id})}">Удалить</a>
+  </td>
+</tr>
+</table>
+</body></html>

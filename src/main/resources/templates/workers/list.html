@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Сотрудники</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Сотрудники</h2>
+<a href="/workers/new">Добавить</a>
+<table border="1" cellpadding="6">
+<tr><th>ID</th><th>Фамилия</th><th>Имя</th><th>Логин</th><th>Роль</th><th></th></tr>
+<tr th:each="x : ${workers}">
+  <td th:text="${x.id}"></td>
+  <td th:text="${x.surnameWorker}"></td>
+  <td th:text="${x.firstNameWorker}"></td>
+  <td th:text="${x.loginWorker}"></td>
+  <td th:text="${x.userRole != null ? x.userRole.userRoleName : '-'}"></td>
+  <td>
+    <a th:href="@{/workers/edit/{id}(id=${x.id})}">Изменить</a>
+    <a th:href="@{/workers/delete/{id}(id=${x.id})}">Удалить</a>
+  </td>
+</tr>
+</table>
+</body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Вольер</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Вольер</h2>
+<form th:action="@{/aviaries/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Благоустройство: <input type="text" th:field="*{improvement}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('improvement')}" th:errors="*{improvement}"></span><br/>
+  <label>Длина (м): <input type="text" th:field="*{aviaryLength}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('aviaryLength')}" th:errors="*{aviaryLength}"></span><br/>
+  <label>Ширина (м): <input type="text" th:field="*{aviaryWidth}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('aviaryWidth')}" th:errors="*{aviaryWidth}"></span><br/>
+  <label>Площадь (м²): <input type="text" th:field="*{aviaryArea}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('aviaryArea')}" th:errors="*{aviaryArea}"></span><br/><br/>
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>

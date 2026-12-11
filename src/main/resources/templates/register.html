@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Регистрация</title>
+<link rel="stylesheet" th:href="@{/style.css}"/></head>
+<body>
+<nav><a href="/">Главная</a></nav>
+<h2>Регистрация сотрудника</h2>
+<div class="alert" th:if="${error}" th:text="${error}"></div>
+<form th:action="@{/register}" th:object="${item}" method="post">
+  <label>Фамилия: <input type="text" th:field="*{surnameWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('surnameWorker')}" th:errors="*{surnameWorker}"></span>
+  <label>Имя: <input type="text" th:field="*{firstNameWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('firstNameWorker')}" th:errors="*{firstNameWorker}"></span>
+  <label>Логин: <input type="text" th:field="*{loginWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('loginWorker')}" th:errors="*{loginWorker}"></span>
+  <label>Пароль: <input type="password" th:field="*{passwordWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('passwordWorker')}" th:errors="*{passwordWorker}"></span>
+  <button type="submit">Зарегистрироваться</button>
+</form>
+</body></html>

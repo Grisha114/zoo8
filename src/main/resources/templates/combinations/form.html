@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Совместительство</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Совместительство</h2>
+<form th:action="@{/combinations/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Сотрудник:
+    <select th:field="*{worker}">
+      <option value="">-- выберите --</option>
+      <option th:each="w : ${workers}" th:value="${w.id}" th:text="${w.surnameWorker + ' ' + w.firstNameWorker}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('worker')}" th:errors="*{worker}"></span><br/>
+  <label>Доп. должность:
+    <select th:field="*{position}">
+      <option value="">-- выберите --</option>
+      <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.positionName}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('position')}" th:errors="*{position}"></span><br/><br/>
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>

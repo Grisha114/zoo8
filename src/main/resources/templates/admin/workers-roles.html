@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Управление ролями</title>
+<link rel="stylesheet" th:href="@{/style.css}"/></head>
+<body>
+<nav><a href="/">Главная</a></nav>
+<h2>Управление ролями сотрудников (только для ADMIN)</h2>
+<table>
+<tr><th>ID</th><th>Сотрудник</th><th>Логин</th><th>Текущая роль</th><th>Изменить</th></tr>
+<tr th:each="w : ${workers}">
+  <td th:text="${w.id}"></td>
+  <td th:text="${w.surnameWorker + ' ' + w.firstNameWorker}"></td>
+  <td th:text="${w.loginWorker}"></td>
+  <td th:text="${w.userRole != null ? w.userRole.userRoleName : '-'}"></td>
+  <td>
+    <form th:action="@{/admin/workers-roles/{id}(id=${w.id})}" method="post"
+          style="display:flex; gap:8px; box-shadow:none; padding:0; background:none;">
+      <select name="roleId">
+        <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.userRoleName}"
+                th:selected="${w.userRole != null and w.userRole.id == r.id}"></option>
+      </select>
+      <button type="submit">Сохранить</button>
+    </form>
+  </td>
+</tr>
+</table>
+</body></html>

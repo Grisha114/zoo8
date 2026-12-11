@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Сотрудник</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Сотрудник</h2>
+<form th:action="@{/workers/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Фамилия: <input type="text" th:field="*{surnameWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('surnameWorker')}" th:errors="*{surnameWorker}"></span><br/>
+  <label>Имя: <input type="text" th:field="*{firstNameWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('firstNameWorker')}" th:errors="*{firstNameWorker}"></span><br/>
+  <label>Отчество: <input type="text" th:field="*{secondNameWorker}"/></label><br/>
+  <label>Логин: <input type="text" th:field="*{loginWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('loginWorker')}" th:errors="*{loginWorker}"></span><br/>
+  <label>Пароль: <input type="text" th:field="*{passwordWorker}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('passwordWorker')}" th:errors="*{passwordWorker}"></span><br/>
+  <label>Роль:
+    <select th:field="*{userRole}">
+      <option value="">-- выберите --</option>
+      <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.userRoleName}"></option>
+    </select>
+  </label><br/><br/>
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>

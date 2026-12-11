@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" th:href="@{/style.css}"/>
+<meta charset="UTF-8"><title>Животное</title></head>
+<body>
+<nav style="margin-bottom:20px;">
+<a href="/">Главная</a> |
+<a href="/roles">Роли</a> |
+<a href="/positions">Должности</a> |
+<a href="/combinations">Совместительство</a> |
+<a href="/habitats">Среды обитания</a> |
+<a href="/animaltypes">Виды животных</a> |
+<a href="/aviaries">Вольеры</a> |
+<a href="/welfares">Условия содержания</a> |
+<a href="/workers">Сотрудники</a> |
+<a href="/animals">Животные</a>
+</nav><hr/>
+<h2>Животное</h2>
+<form th:action="@{/animals/save}" th:object="${item}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+  <label>Кличка: <input type="text" th:field="*{animalName}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('animalName')}" th:errors="*{animalName}"></span><br/>
+  <label>Пол: <input type="text" th:field="*{gender}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span><br/>
+  <label>Возраст: <input type="number" th:field="*{age}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span><br/>
+  <label>Вес (кг): <input type="text" th:field="*{weight}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></span><br/>
+  <label>Длина тела (см): <input type="text" th:field="*{bodyLength}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('bodyLength')}" th:errors="*{bodyLength}"></span><br/>
+  <label>Уникальный номер: <input type="number" th:field="*{uniqueNumber}"/></label>
+  <span style="color:red" th:if="${#fields.hasErrors('uniqueNumber')}" th:errors="*{uniqueNumber}"></span><br/>
+
+  <label>Вид животного:
+    <select th:field="*{animalType}">
+      <option value="">-- выберите --</option>
+      <option th:each="t : ${types}" th:value="${t.id}" th:text="${t.animalTypeName}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('animalType')}" th:errors="*{animalType}"></span><br/>
+
+  <label>Условия содержания:
+    <select th:field="*{welfareCondition}">
+      <option value="">-- выберите --</option>
+      <option th:each="w : ${welfares}" th:value="${w.id}" th:text="${w.qualityCondition}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('welfareCondition')}" th:errors="*{welfareCondition}"></span><br/>
+
+  <label>Сотрудник:
+    <select th:field="*{worker}">
+      <option value="">-- выберите --</option>
+      <option th:each="w : ${workers}" th:value="${w.id}" th:text="${w.surnameWorker + ' ' + w.firstNameWorker}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('worker')}" th:errors="*{worker}"></span><br/>
+
+  <label>Вольер:
+    <select th:field="*{aviary}">
+      <option value="">-- выберите --</option>
+      <option th:each="a : ${aviaries}" th:value="${a.id}" th:text="${a.improvement}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('aviary')}" th:errors="*{aviary}"></span><br/>
+
+  <label>Среда обитания:
+    <select th:field="*{habitat}">
+      <option value="">-- выберите --</option>
+      <option th:each="h : ${habitats}" th:value="${h.id}" th:text="${h.habitatName}"></option>
+    </select>
+  </label>
+  <span style="color:red" th:if="${#fields.hasErrors('habitat')}" th:errors="*{habitat}"></span><br/><br/>
+
+  <button type="submit">Сохранить</button>
+</form>
+</body></html>
